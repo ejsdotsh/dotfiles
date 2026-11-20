@@ -30,9 +30,15 @@ eval "$(starship init zsh)"
 
 # 7. Environment Variables
 # AI Configuration
-export OLLAMA_HOST="http://localhost:11434"
-export OLLAMA_MODEL="llama3.1:8b"
+export OLLAMA_HOST="127.0.0.1:11434"
+# export OLLAMA_MODEL="llama3.1:8b"
+export OLLAMA_NUM_CTX=4096
 # export OLLAMA_NUM_GPU=10
+export OLLAMA_NUM_PARALLEL=4
+export OLLAMA_MAX_LOADED_MODELS=3
+export OLLAMA_KEEP_ALIVE=-1
+export OLLAMA_FLASH_ATTWNTION=1
+export OLLAMA_KV_CACHE_TYPE=q4_0
 
 # set XDG paths
 export XDG_DATA_HOME=${XDG_DATA_HOME:="$HOME/.local/share"}
@@ -49,11 +55,11 @@ export LC_ALL="en_US.UTF-8"
 export LANG="en_US.UTF-8"
 export LANGUAGE="en_US.UTF-8"
 
-export SB="${HOME}/repo/uvo"
+export SB="${HOME}/repo/uov"
 export DTFS="${HOME}/repo/dotfiles"
 
 # Vault Paths
-export ZKR="${HOME}/repo/uvo"
+export ZKR="${HOME}/repo/uov"
 # export ZKIN="$ZKR/00-INBOX"
 # export ZKPERM="$ZKR/10-Permanent-Notes"
 # export ZKPROJ="$ZKR/20-Project-Notes"
@@ -75,11 +81,6 @@ alias pssh='ssh -o PreferredAuthentications=password -o PubkeyAuthentication=no'
 # alias zlib="cd $VAULT_LIB"
 # alias zx="cd $VAULT_UPLOADS"
 
-# alias gs="git status"
-# alias ga="git add"
-# alias gc="git commit"
-# alias gp="git push"
-
 alias oll="ollama"
 alias ai="ollama run $OLLAMA_MODEL"
 alias ai-legal="echo 'Paste text to perturb:' && read -r TEXT && echo \"$TEXT\" | ollama run $OLLAMA_MODEL 'Act as a legal scholar. Provide 3 non-obvious interpretations and 1 critique.'"
@@ -89,6 +90,11 @@ alias mntbox='rclone mount box:docs/tech-docs ~/Documents/btd --vfs-cache-mode f
 alias mntodd='rclone mount onedrive:Documents ~/Documents/odd --vfs-cache-mode full --vfs-cache-max-age 6h --vfs-cache-max-size 50G --cache-db-purge --vfs-refresh --vfs-read-chunk-size-limit 250M'
 alias mntdivorce='rclone mount onedrive:divorce ~/Documents/divorce --vfs-cache-mode full --vfs-cache-max-age 6h --vfs-cache-max-size 50G --cache-db-purge --vfs-refresh --vfs-read-chunk-size-limit 250M'
 alias mntsb='rclone mount proton:SB ~/Documents/proton --vfs-cache-mode full --vfs-cache-max-age 6h --vfs-cache-max-size 50G --cache-db-purge --vfs-refresh --vfs-read-chunk-size-limit 250M'
+
+# add to PATH
+export PATH="$(brew --prefix rustup)/bin:$HOME/.cargo/bin:$PATH"
+# Add Visual Studio Code (code)
+export PATH="$PATH:/Applications/Visual Studio Code - Insiders.app/Contents/Resources/app/bin"
 
 
 # 9. Workflow Functions
@@ -223,6 +229,7 @@ alias mntsb='rclone mount proton:SB ~/Documents/proton --vfs-cache-mode full --v
 # 10. Completion Definitions
 # shell completions
 eval "$(pixi completion --shell zsh)"
+eval "$(op completion zsh)"
 
 # load direnv
 eval "$(direnv hook zsh)"

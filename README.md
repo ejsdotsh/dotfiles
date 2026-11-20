@@ -1,54 +1,58 @@
-# setting up my development environment
+# Yet Another Dotfiles Rewrite
 
-once upon a time, my dotfiles were clean and consistent, but they were also transferred and synchronized manually
-between the various *nix systems i worked on. over the years, the updates i've made to my work dotfiles haven't been
-well-reflected in my personal versions, resulting in cluttered files and inconsistent environments. this is both an
-automation/cleanup project, and a learning opportunity.
+Rewriting my `dotfiles`, consolidating and improving documentation, automation, and files for LLMs.
 
-file structure:
+Directory structure:
 
 ```txt
-├── docs
-├── dotbash
-│   ├── dot.aliases
-│   ├── dot.bash_profile
-│   ├── dot.bash_prompt
-│   ├── dot.bashrc
-│   ├── dot.exports
-│   ├── dot.functions
-│   └── dot.path
-├── dotconfig
+.
+├── bash
+├── config
+│   ├── btop
+│   ├── dprint
+│   ├── fuzzel
+│   ├── ghostty
 │   ├── git
-│   │   ├── config
-│   │   └── ignore
+│   ├── gtk-3.0
+│   ├── gtk-4.0
 │   ├── helix
-│   │   ├── config.toml
-│   │   └── languages.toml
+│   ├── helm
+│   ├── kanshi
 │   ├── kitty
-│   │   └── kitty.conf
+│   ├── lazygit
 │   ├── mako
-│   │   └── config
 │   ├── neofetch
-│   │   └── config.conf
-│   ├── nvim
-│   │   ├── init.lua
-│   │   └── lua
-│   │       ├── plugins
-│   │       │   └── packer.lua
-│   │       └── settings.lua
+│   ├── niri
+│   ├── pypoetry
+│   ├── qt5ct
+│   ├── qt6ct
 │   ├── river
-│   │   └── init
-│   └── waybar
-│       ├── config
-│       └── style.css
-├── LICENSE
-├── README.md
-└── scripts
-    ├── locker.sh
-    ├── container_functions.sh
-    ├── setup_environment.sh
+│   ├── swaylock
+│   ├── systemd
+│   │   └── user
+│   ├── task
+│   │   └── hooks
+│   ├── timewarrior
+│   ├── way-displays
+│   ├── waybar
+│   ├── xsettingsd
+│   ├── yazi
+│   └── zathura
+├── docs
+├── scripts
+├── templates
+└── zsh
+
 ```
 
-## references
+## Config
 
-this rewrite is heavily influenced by [daler dotfiles](https://daler.github.io/dotfiles/index.html)
+The git tracked contents of my `~/.config`.
+
+## Docs
+
+*Outdated* Step-by-step setup guides for [MacOS](docs/osx.md) and [Windows11Pro](docs/win10-11.md).
+
+## Scripts
+
+Making things reusable...ish.

@@ -1,106 +1,97 @@
-# modified Allowlisting gitignore template for GO projects
+# Allowlisting gitignore template
 
 # Ignore everything
 *
 
-# Then unignore...
-# ...even if they are in subdirectories
+# Unignore top-level directories and files
 !*/
 
 !/.gitignore
 !LICENSE
 !Makefile
 !README.md
-
 !dprint.json
 
 !docs/**
 !scripts/**
+!bash/*
 
-!dotbash/*
+# config: ignore everything, then allow specific subdirs and files
+config/**
 
-# ignore everything written to .config by applications
-dotconfig/**
+# allowed
+!config/btop/
+!config/btop/btop.conf
+!config/code-flags.conf
+!config/dprint/
+!config/dprint/dprint.json
+!config/electron-flags.conf
 
-# allowed folders and files
-!dotconfig/btop/btop.conf
+!config/fuzzel/*
 
-!dotconfig/code-flags.conf
-!dotconfig/dprint/dprint.json
-!dotconfig/electron-flags.conf
+!config/ghostty/
+!config/ghostty/config
 
-!dotconfig/fuzzel/*
+!config/git/*
 
-!dotconfig/git/*
+!config/gtk-*/settings.ini
 
-!dotconfig/gtk-*/settings.ini
+!config/helm/
+!config/helm/repositories.yaml
 
-!dotconfig/helm/
-!dotconfig/helm/repositories.yaml
+!config/helix/*.toml
 
-!dotconfig/helix/*.toml
+!config/hypr/
+!config/hypr/*
+!config/kanshi/
+!config/kanshi/config
+!config/kitty/
+!config/kitty/*.conf
+!config/kitty/*.py
+!config/lazygit/
+!config/lazygit/config.yml
 
-!dotconfig/hypr/
-!dotconfig/hypr/*
+!config/mako/*
 
-!dotconfig/kanshi/
-!dotconfig/kanshi/config
+!config/neofetch/*
 
-!dotconfig/kitty/
-!dotconfig/kitty/*.conf
-!dotconfig/kitty/*.py
+!config/niri/
+!config/niri/**
 
-!dotconfig/lazygit/
-!dotconfig/lazygit/config.yml
+!config/pypoetry/*
 
-!dotconfig/mako/*
+!config/qt*/
+!config/qt*/qt*
+!config/river/
+!config/river/init
 
-!dotconfig/neofetch/*
+!config/starship.toml
 
-!dotconfig/niri/
-!dotconfig/niri/**
+!config/swaylock/
+!config/swaylock/*
 
-!dotconfig/pypoetry/*
+!config/systemd/
+!config/systemd/user/swayidle.service
 
-!dotconfig/qt*/
-!dotconfig/qt*/qt*
+!config/task/
+!config/task/**
 
-!dotconfig/river/
-!dotconfig/river/init
+!config/timewarrior/
+!config/timewarrior/**
+!config/waybar/
+!config/waybar/*-config
+!config/waybar/*.css
 
-!dotconfig/starship.toml
+!config/way-displays/
+!config/way-displays/*
+!config/xsettingsd/
+!config/xsettingsd/*
+!config/yazi/
+!config/yazi/init.lua
+!config/yazi/*.toml
 
-!dotconfig/swaylock/
-!dotconfig/swaylock/*
-
-!dotconfig/systemd/
-!dotconfig/systemd/user/swayidle.service
-
-!dotconfig/task/
-!dotconfig/task/**
-
-!dotconfig/timewarrior/
-!dotconfig/timewarrior/**
-
-# !dotconfig/waybar/
-# dotconfig/waybar/config.jsonc
-!dotconfig/waybar/*-config
-!dotconfig/waybar/*.css
-
-!dotconfig/way-displays/
-!dotconfig/way-displays/*
-
-!dotconfig/xsettingsd/
-!dotconfig/xsettingsd/*
-
-!dotconfig/yazi/
-!dotconfig/yazi/*.toml
-
-!dotconfig/zathura/
-!dotconfig/zathura/*
-
-!dotconfig/zellij/
-!dotconfig/zellij/**.kdl
+!config/zathura/
+!config/zathura/*
 
 !zsh/**
 

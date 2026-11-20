@@ -1,0 +1,16 @@
+#!/bin/bash
+
+# clones Catppuccin theme repos -> ~/Downloads/gh/catppuccin/
+
+set -exo pipefail
+
+# list of repos to clone
+REPOS=("btop" "helix" "yazi")
+
+mkdir -p ~/Downloads/gh/catppuccin
+cd ~/Downloads/gh/catppuccin/ || exit 1
+
+for repo in ${REPO[@]}; do
+  git clone https://github.com/catppuccin/"$repo/$repo".git
+done
+

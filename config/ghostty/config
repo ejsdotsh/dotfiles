@@ -1,0 +1,9 @@
+theme = Catppuccin Mocha
+
+font-family = "FiraMono Nerd Font"
+
+scrollback-limit = 9999
+
+scrollbar = system
+
+link-url = true

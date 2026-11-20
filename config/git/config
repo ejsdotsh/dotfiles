@@ -49,3 +49,11 @@
 
 [tag]
 	gpgsign = true
+
+[alias]
+	a = add
+	cm = commit -m
+	st = status
+	co = checkout
+	fp = fetch --prune --all
+	l = log --oneline --decorate --graph
