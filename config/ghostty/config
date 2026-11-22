@@ -2,7 +2,8 @@ theme = Catppuccin Mocha
 
 font-family = "FiraMono Nerd Font"
 
-scrollback-limit = 9999
+scrollback-limit-bytes = unlimited
+scrollback-limit-lines = unlimited
 
 scrollbar = system
 
