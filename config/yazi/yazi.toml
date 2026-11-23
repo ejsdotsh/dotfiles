@@ -11,7 +11,7 @@ edit = [
 ]
 
 open = [
-  { run = "xdg-open %s1", desc = "Open" },
+  { run = "xdg-open %s", desc = "Open" },
 ]
 
 [open]
