@@ -1,263 +1,114 @@
 # ~/.zshrc
 # Stack: Ghostty + Starship + Zsh + Yazi + Helix + Ollama
 
-# 1. Zinit Initialization
-# source "${ZINIT_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/zinit}/zinit.git/zinit.zsh"
-source /opt/homebrew/opt/zinit/zinit.zsh
+# ── 1. zinit ─────────────────────────────────────────────────────────────
+if [[ $OSTYPE == linux* ]]; then
+  source "${ZINIT_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/zinit}/zinit.git/zinit.zsh"
+else
+  source /opt/homebrew/opt/zinit/zinit.zsh
+fi
 
-# 2. Core Plugins
+# ── 2. Core plugins (synchronous — cheap to load) ────────────────────────
 zinit light zdharma-continuum/fast-syntax-highlighting
 zinit light zsh-users/zsh-autosuggestions
 zinit light zsh-users/zsh-completions
 
-# 3. fzf-tab (Load AFTER zsh-completions)
+# ── 3. fzf-tab (async: loaded right after compinit) ──────────────────────
 zinit ice wait'0' lucid
 zinit light Aloxaf/fzf-tab
 
-# 4. Completions
-autoload -Uz compinit && compinit
+# ── 4. Completions ───────────────────────────────────────────────────────
+# Build/refresh the cache first (fast if fresh) — this also defines `compdef`,
+# which the providers below require. The dump caches zsh-completions; the
+# op/pixi/direnv providers are cheap to re-evaluate each launch.
+autoload -Uz compinit
+if [[ -n ${ZDOTDIR:-$HOME}/.zcompdump(#qN.mh+24) ]]; then
+  compinit
+else
+  compinit -C
+fi
 
-# 5. fzf-tab Configuration
-zstyle ':completion:*' sort false
-zstyle ':fzf-tab:complete:*:*' fzf-flags --height=50% --layout=reverse --border
-zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls -1 --color=always $realpath'
-zstyle ':fzf-tab:complete:hx:*' fzf-preview 'bat --color=always --style=numbers $realpath 2>/dev/null || cat $realpath'
-zstyle ':fzf-tab:complete:zknew:*' fzf-preview 'bat --color=always --style=numbers $realpath 2>/dev/null || cat $realpath'
-zstyle ':fzf-tab:*' switch-group ',' '.'
+# op / pixi / direnv register once the completion system is up.
+eval "$(op completion zsh)"
+eval "$(pixi completion --shell zsh)"
+# direnv is the main per-prompt cost. Keep it active for correctness; swap in
+# the lazy variant below if you only need .envrc support occasionally.
+eval "$(direnv hook zsh)"
+# --- optional lazy direnv: uncomment, and comment the line above ---
+# _direnv_lazy() { unfunction _direnv_lazy; eval "$(direnv hook zsh)"; }
+# add-zsh-hook chpwd _direnv_lazy
 
-# 6. Starship Prompt
+# ── 5. Prompt ────────────────────────────────────────────────────────────
 eval "$(starship init zsh)"
 
-# 7. Environment Variables
-# AI Configuration
+# ── 6. History ───────────────────────────────────────────────────────────
+HISTFILE=~/.zsh_history
+HISTSIZE=10000
+SAVEHIST=10000
+setopt INC_APPEND_HISTORY SHARE_HISTORY
+
+# ── 7. Environment ───────────────────────────────────────────────────────
+# Ollama
 export OLLAMA_HOST="127.0.0.1:11434"
-# export OLLAMA_MODEL="llama3.1:8b"
+export OLLAMA_MODEL="qwen3.8:27b-mlx"
 export OLLAMA_NUM_CTX=4096
-# export OLLAMA_NUM_GPU=10
 export OLLAMA_NUM_PARALLEL=4
 export OLLAMA_MAX_LOADED_MODELS=3
 export OLLAMA_KEEP_ALIVE=-1
-export OLLAMA_FLASH_ATTWNTION=1
+export OLLAMA_FLASH_ATTENTION=1
 export OLLAMA_KV_CACHE_TYPE=q4_0
 
-# set XDG paths
-export XDG_DATA_HOME=${XDG_DATA_HOME:="$HOME/.local/share"}
-export XDG_CACHE_HOME=${XDG_CACHE_HOME:="$HOME/.cache"}
-export XDG_CONFIG_HOME=${XDG_CONFIG_HOME:="$HOME/.config"}
-export XDG_STATE_HOME=${XDG_STATE_HOME:="$HOME/.local/state"}
-export XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:="$TMPDIR/xdg_runtime"}
-# export XDG_CURRENT_DESKTOP=niri
+# XDG base dirs
+export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-$TMPDIR/xdg_runtime}"
 
-# set editor and language
+# Editor / locale
 export EDITOR="hx"
 export VISUAL="hx"
 export LC_ALL="en_US.UTF-8"
 export LANG="en_US.UTF-8"
 export LANGUAGE="en_US.UTF-8"
 
-export SB="${HOME}/repo/uov"
-export DTFS="${HOME}/repo/dotfiles"
+# Project roots — ZKR and SB were the same path; collapsed to one (+ alias)
+export DTFS="$HOME/repo/dotfiles"
+export ZKR="$HOME/repo/uov"
+export SB="$ZKR"                    # kept for backward compatibility
+export ZKLIB="$HOME/Documents/books"
+export ZKUP="$HOME/Documents/proton"
 
-# Vault Paths
-export ZKR="${HOME}/repo/uov"
-# export ZKIN="$ZKR/00-INBOX"
-# export ZKPERM="$ZKR/10-Permanent-Notes"
-# export ZKPROJ="$ZKR/20-Project-Notes"
-export ZKLIB="~/Documents/books" # Local PDF/Reference storage
-export ZKUP="~/Documents/proton"
-
-# 8. Aliases
-# alias hx="helix"
-
+# ── 8. Aliases ───────────────────────────────────────────────────────────
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 alias pssh='ssh -o PreferredAuthentications=password -o PubkeyAuthentication=no'
+alias oll='ollama'
 
-# # 8. Aliases
-# alias z="cd $VAULT_ROOT"
-# alias zin="cd $VAULT_INBOX"
-# alias zpm="cd $VAULT_PERM"
-# alias zpr="cd $VAULT_PROJ"
-# alias zlib="cd $VAULT_LIB"
-# alias zx="cd $VAULT_UPLOADS"
+# AI helpers (single-quoted so $OLLAMA_MODEL resolves at run time)
+alias ai='ollama run "$OLLAMA_MODEL"'
+alias ai-legal='read -r text && echo "$text" | ollama run "$OLLAMA_MODEL" "Act as a legal scholar. Provide 3 non-obvious interpretations and 1 critique."'
 
-alias oll="ollama"
-alias ai="ollama run $OLLAMA_MODEL"
-alias ai-legal="echo 'Paste text to perturb:' && read -r TEXT && echo \"$TEXT\" | ollama run $OLLAMA_MODEL 'Act as a legal scholar. Provide 3 non-obvious interpretations and 1 critique.'"
+# rclone mounts — Linux-only (mount needs FUSE). Shared VFS args factored out;
+# per-call remote + mountpoint. Skipped where rclone isn't installed (e.g. macOS).
+if [[ $OSTYPE == linux* ]] && command -v rclone >/dev/null; then
+  rmount() {
+    rclone mount "$1" "$2" \
+      --vfs-cache-mode full \
+      --vfs-cache-max-age 6h --vfs-cache-max-size 50G \
+      --cache-db-purge --vfs-refresh \
+      --vfs-read-chunk-size-limit 250M
+  }
+  alias mntbox='rmount box:docs/tech-docs ~/Documents/btd'
+  alias mntodd='rmount onedrive:Documents ~/Documents/odd'
+  alias mntdivorce='rmount onedrive:divorce ~/Documents/divorce'
+  alias mntsb='rmount proton:SB ~/Documents/proton'
+fi
 
-### mount the clouds
-alias mntbox='rclone mount box:docs/tech-docs ~/Documents/btd --vfs-cache-mode full --vfs-cache-max-age 6h --vfs-cache-max-size 50G --cache-db-purge --vfs-refresh --vfs-read-chunk-size-limit 250M'
-alias mntodd='rclone mount onedrive:Documents ~/Documents/odd --vfs-cache-mode full --vfs-cache-max-age 6h --vfs-cache-max-size 50G --cache-db-purge --vfs-refresh --vfs-read-chunk-size-limit 250M'
-alias mntdivorce='rclone mount onedrive:divorce ~/Documents/divorce --vfs-cache-mode full --vfs-cache-max-age 6h --vfs-cache-max-size 50G --cache-db-purge --vfs-refresh --vfs-read-chunk-size-limit 250M'
-alias mntsb='rclone mount proton:SB ~/Documents/proton --vfs-cache-mode full --vfs-cache-max-age 6h --vfs-cache-max-size 50G --cache-db-purge --vfs-refresh --vfs-read-chunk-size-limit 250M'
-
-# add to PATH
-export PATH="$(brew --prefix rustup)/bin:$HOME/.cargo/bin:$PATH"
-# Add Visual Studio Code (code)
+# ── 9. PATH ──────────────────────────────────────────────────────────────
+# rustup / cargo — guard so a missing install doesn't add a dead entry, and
+# hardcode the path to avoid a `brew` subprocess on every launch.
+[[ -d /opt/homebrew/opt/rustup/bin ]] && export PATH="/opt/homebrew/opt/rustup/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$PATH"
+# VS Code Insiders
 export PATH="$PATH:/Applications/Visual Studio Code - Insiders.app/Contents/Resources/app/bin"
-
-
-# 9. Workflow Functions
-
-# Create a new note
-# Usage: zknew "Title" [inbox|permanent|project]
-# zknew() {
-#     local title="${1:-$(date +%Y-%m-%d-%H%M%S)}"
-#     local folder="${2:-inbox}"
-#     local dir=""
-#     local type=""
-
-#     case "$folder" in
-#         inbox) dir="$VAULT_INBOX"; type="inbox" ;;
-#         permanent) dir="$VAULT_PERM"; type="permanent" ;;
-#         project) dir="$VAULT_PROJ"; type="project" ;;
-#         *) echo "Invalid folder: $folder. Use inbox, permanent, or project."; return 1 ;;
-#     esac
-
-#     local filename=$(echo "$title" | tr ' ' '-' | tr '[:upper:]' '[:lower:]').md
-#     local filepath="$dir/$filename"
-
-#     if [[ -f "$filepath" ]]; then
-#         echo "File exists: $filepath"
-#         hx "$filepath"
-#         return 0
-#     fi
-
-#     cat > "$filepath" <<EOF
-# ---
-# type: $type
-# date: $(date +%Y-%m-%d)
-# tags: []
-# source: ""
-# links:
-#   - support: []
-#   - contradiction: []
-# ---
-
-# # $title
-
-# ## Core Idea
-# <!-- One clear, atomic statement. -->
-
-# ## Elaboration
-# <!-- Expand on the idea. -->
-
-# ## Connections
-# ### Supports
-# - [[ ]]
-
-# ### Contradicts
-# - [[ ]]
-
-# ## Open Questions
-# <!-- Unresolved tensions. -->
-
-# ## Source
-# <!-- Local file path or URL (No Zotero) -->
-# - 
-
-# EOF
-
-#     echo "Created: $filepath"
-#     hx "$filepath"
-# }
-
-# # Convert Inbox to Permanent
-# # Usage: zkconvert [filename]
-# zkconvert() {
-#     local file="${1:-$(basename $(ls -t $VAULT_INBOX/*.md 2>/dev/null | head -n1))}"
-#     local src="$VAULT_INBOX/$file"
-#     local dst="$VAULT_PERM/$file"
-
-#     if [[ ! -f "$src" ]]; then
-#         echo "File not found in Inbox: $src"
-#         return 1
-#     fi
-
-#     mv "$src" "$dst"
-#     sed -i 's/type: inbox/type: permanent/' "$dst"
-#     echo "Converted: $file -> Permanent"
-#     hx "$dst"
-# }
-
-# # Query backlinks
-# # Usage: zkbacklinks "Note Title"
-# zkbacklinks() {
-#     local title="$1"
-#     if [[ -z "$title" ]]; then
-#         echo "Usage: zkbacklinks \"Note Title\""
-#         return 1
-#     fi
-#     echo "Searching for backlinks to: $title"
-#     rg "\[\[$title\]\]" "$VAULT_ROOT" --heading --color=always
-# }
-
-# # Local AI Perturbation (Ollama)
-# # Usage: echo "text" | zkperturb
-# zkperturb() {
-#     echo "$1" | ollama run $OLLAMA_MODEL "Act as a legal scholar. Provide 3 non-obvious interpretations and 1 critique. Keep it concise."
-# }
-
-# # Upload to Proton Drive (Helper)
-# # Usage: zkupload "filename"
-# zkupload() {
-#     local file="${1:-$(basename $(ls -t $VAULT_INBOX/*.md 2>/dev/null | head -n1))}"
-#     local src="$VAULT_INBOX/$file"
-#     local dst="$VAULT_UPLOADS/$file"
-
-#     if [[ ! -f "$src" ]]; then
-#         echo "File not found: $src"
-#         return 1
-#     fi
-
-#     cp "$src" "$dst"
-#     echo "Copied to Proton staging: $dst"
-#     echo "Now upload '$file' to Proton Drive via web/app and share the link."
-# }
-
-# # Copy bootstrapping document to clipboard
-# zkbootstrap() {
-#     local doc="$VAULT_ROOT/00-Context-Bootstrapping.md"
-#     if [[ ! -f "$doc" ]]; then
-#         echo "Bootstrapping document not found: $doc"
-#         return 1
-#     fi
-#     cat "$doc" | xclip -selection clipboard 2>/dev/null || cat "$doc" | wl-copy 2>/dev/null || echo "Clipboard copy failed. Manual copy required."
-#     echo "Bootstrapping document copied to clipboard."
-# }
-
-# 10. Completion Definitions
-# shell completions
-eval "$(pixi completion --shell zsh)"
-eval "$(op completion zsh)"
-
-# load direnv
-eval "$(direnv hook zsh)"
-
-# _zknew() {
-#     _arguments \
-#         '1:note title:' \
-#         '2:folder:(inbox permanent project)'
-# }
-# compdef _zknew zknew
-
-# _zkconvert() {
-#     _arguments \
-#         '1:inbox file:_files -W $VAULT_INBOX -g "*.md"'
-# }
-# compdef _zkconvert zkconvert
-
-# _zkbacklinks() {
-#     _arguments \
-#         '1:note title:_files -W $VAULT_ROOT -g "*.md"'
-# }
-# compdef _zkbacklinks zkbacklinks
-
-# 11. History Settings
-HISTFILE=~/.zsh_history
-HISTSIZE=10000
-SAVEHIST=10000
-setopt INC_APPEND_HISTORY
-setopt SHARE_HISTORY
-
-# echo "Zettelkasten environment loaded (Zotero-Free)."
