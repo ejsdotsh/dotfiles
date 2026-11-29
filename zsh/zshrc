@@ -31,8 +31,8 @@ fi
 # op / pixi / direnv register once the completion system is up.
 eval "$(op completion zsh)"
 eval "$(pixi completion --shell zsh)"
-# direnv is the main per-prompt cost. Keep it active for correctness; swap in
-# the lazy variant below if you only need .envrc support occasionally.
+# direnv is the main per-prompt cost; swap in the lazy variant if only need
+# .envrc support occasionally.
 eval "$(direnv hook zsh)"
 # --- optional lazy direnv: uncomment, and comment the line above ---
 # _direnv_lazy() { unfunction _direnv_lazy; eval "$(direnv hook zsh)"; }
@@ -109,6 +109,6 @@ fi
 # rustup / cargo — guard so a missing install doesn't add a dead entry, and
 # hardcode the path to avoid a `brew` subprocess on every launch.
 [[ -d /opt/homebrew/opt/rustup/bin ]] && export PATH="/opt/homebrew/opt/rustup/bin:$PATH"
-export PATH="$HOME/.cargo/bin:$PATH"
+export PATH="$HOME/go/bin:$HOME/.cargo/bin:$PATH"
 # VS Code Insiders
 export PATH="$PATH:/Applications/Visual Studio Code - Insiders.app/Contents/Resources/app/bin"
