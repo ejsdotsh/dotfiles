@@ -7,16 +7,22 @@
 !*/
 
 !/.gitignore
-!LICENSE
+!LICENSES/
+!LICENSES/*.txt
 !Makefile
 !README.md
+!REUSE.toml
 !dprint.json
 
 !docs/**
 !scripts/**
-!bash/*
+!templates/**
 
-# config: ignore everything, then allow specific subdirs and files
+!bash/**
+!zsh/**
+
+# config: when mounting 'config' as `~/.config`, ignore everything, then allow
+# specific subdirs and files to prevent application data from being added to git
 config/**
 
 # allowed
@@ -67,24 +73,22 @@ config/**
 !config/river/init
 
 !config/starship.toml
-
 !config/swaylock/
 !config/swaylock/*
-
 !config/systemd/
 !config/systemd/user/swayidle.service
 
 !config/task/
 !config/task/**
-
 !config/timewarrior/
 !config/timewarrior/**
+
 !config/waybar/
 !config/waybar/*-config
 !config/waybar/*.css
-
 !config/way-displays/
 !config/way-displays/*
+
 !config/xsettingsd/
 !config/xsettingsd/*
 !config/yazi/
@@ -93,10 +97,6 @@ config/**
 
 !config/zathura/
 !config/zathura/*
-
-!zsh/**
-
-!templates/**
 
 # ignore all .env
 **/.env

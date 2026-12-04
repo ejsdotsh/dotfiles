@@ -1,0 +1,19 @@
+version = 1
+
+# Default: permissive per-file license for code + config + scripts.
+[[annotations]]
+path = ["**/*"]
+SPDX-FileCopyrightText = "2021-present, j. e.j. sahala <jejs@sahala.org>"
+SPDX-License-Identifier = "MIT"
+
+# Documentation / prose.
+[[annotations]]
+path = ["docs/**", "README.md"]
+SPDX-FileCopyrightText = "2021-present, j. e.j. sahala <jejs@sahala.org>"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# Third-party: Catppuccin palettes (upstream MIT, keep original copyright).
+[[annotations]]
+path = ["config/waybar/catppuccin-mocha.css", "config/zathura/catppuccin-mocha", "config/zathura/catppuccin-latte"]
+SPDX-FileCopyrightText = "2021, Catppuccin"
+SPDX-License-Identifier = "MIT"

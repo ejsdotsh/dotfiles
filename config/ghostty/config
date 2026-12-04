@@ -8,3 +8,6 @@ scrollback-limit-lines = unlimited
 scrollbar = system
 
 link-url = true
+
+shell-integration = zsh
+window-save-state = always
