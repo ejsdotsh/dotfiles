@@ -21,6 +21,9 @@
 !bash/**
 !zsh/**
 
+# modelfiles for customizing ollama models
+!modelfiles/**
+
 # config: when mounting 'config' as `~/.config`, ignore everything, then allow
 # specific subdirs and files to prevent application data from being added to git
 config/**
