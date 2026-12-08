@@ -19,8 +19,8 @@ rules = [
 	{ mime = "text/*", use = "edit" },
 	{ mime = "video/*", use = "play" },
 
-	# { mime = "application/json", use = "edit" },
 	{ url = "*.json", use = "edit" },
+  { url = "*.cue", use = "edit" },
 
 	# Multiple openers for a single rule
 	{ url = "*.html", use = [ "open", "edit" ] },
