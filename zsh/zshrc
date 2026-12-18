@@ -84,6 +84,7 @@ alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 alias pssh='ssh -o PreferredAuthentications=password -o PubkeyAuthentication=no'
 alias oll='ollama'
+alias mtr='sudo mtr'
 
 # AI helpers (single-quoted so $OLLAMA_MODEL resolves at run time)
 alias ai='ollama run "$OLLAMA_MODEL"'
